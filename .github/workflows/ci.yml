@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: |
+          for f in *.sh tests/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Run unit tests
+        run: bash /home/runner/work/wixir/wixir/tests/run-tests.sh
