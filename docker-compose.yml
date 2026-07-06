@@ -1,4 +1,4 @@
-version: "3.3"
+version: "3.9"
 services:
   app:
     image: wsams/wixir:latest
@@ -12,11 +12,10 @@ services:
       - DB_USERNAME
       - DB_PASSWORD
   db:
-    image: postgres:11.5
+    image: postgres:17-alpine
     environment:
       - POSTGRES_USER
       - POSTGRES_PASSWORD
       - POSTGRES_DB
     volumes:
       - ./pgdata:/var/lib/postgresql/data
-
